@@ -103,15 +103,58 @@
         @media (prefers-reduced-motion: reduce) {
             .roadcast-team-track { animation-duration: 80s; }
         }
-        .roadcast-cta { margin-top: 80px; background: var(--accent-color); border-radius: 0; padding: 30px 20px; color: var(--primary); position: relative; overflow: hidden; display: flex; flex-direction: column; gap: 16px; }
-        .roadcast-cta::after { content: "AURA"; position: absolute; right: -12px; bottom: -30px; font-size: 120px; line-height: 1; opacity: .1; font-family: var(--font-family-1); }
-        .roadcast-cta h3 { margin: 0; font-family: var(--font-family-1); letter-spacing: .04em; text-transform: uppercase; font-size: clamp(38px, 8vw, 64px); line-height: .9; }
-        .roadcast-cta p { margin: 0; max-width: 780px; color: var(--primary); }
+        .rodcast-invitation { width: 100%; margin-top: 80px; background: var(--accent-color); color: var(--primary); padding: 85px 5%; position: relative; overflow: hidden; font-family: var(--font-family-2); }
+        .rodcast-invitation * { box-sizing: border-box; }
+        .rodcast-invitation-container { max-width: 1240px; margin: 0 auto; position: relative; z-index: 1; }
+        .rodcast-eyebrow { display: flex; align-items: center; gap: 10px; font-size: 12px; font-weight: 700; letter-spacing: 2px; margin-bottom: 20px; }
+        .rodcast-dot { width: 9px; height: 9px; background: var(--primary); border-radius: 50%; display: inline-block; }
+        .rodcast-invitation-content h2 { font-family: var(--font-family-1); font-size: clamp(38px, 6vw, 76px); font-weight: 900; line-height: .98; text-transform: uppercase; margin: 0 0 20px; letter-spacing: -2px; }
+        .rodcast-invitation-content h2 span { display: block; color: #171717; }
+        .rodcast-invitation-content h3 { font-family: var(--font-family-1); font-size: clamp(20px, 3vw, 34px); font-weight: 800; margin: 0 0 18px; text-transform: uppercase; }
+        .rodcast-description { max-width: 700px; font-size: 15px; line-height: 1.8; color: rgba(255,255,255,.9); margin: 0 0 45px; }
+        .rodcast-invitation-actions { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 20px; }
+        .rodcast-action-card { display: flex; flex-direction: column; justify-content: space-between; min-height: 285px; padding: 30px; text-decoration: none; color: var(--primary); background: var(--accent-color-5); border: 1px solid var(--accent-color-3); transition: all .35s ease; position: relative; overflow: hidden; }
+        .rodcast-action-card:hover { background: var(--primary); color: #171717; transform: translateY(-8px); border-color: var(--primary); }
+        .rodcast-card-top { display: flex; justify-content: space-between; align-items: center; }
+        .rodcast-card-number { font-size: 13px; font-weight: 700; color: var(--accent-color); }
+        .rodcast-arrow { font-size: 28px; transition: transform .3s ease; }
+        .rodcast-action-card:hover .rodcast-arrow { transform: translate(5px,-5px); color: var(--accent-color); }
+        .rodcast-card-info { margin-top: 35px; }
+        .rodcast-card-label { font-size: 10px; font-weight: 800; color: var(--accent-color); letter-spacing: 2px; }
+        .rodcast-card-info h4 { font-family: var(--font-family-1); font-size: clamp(23px, 3vw, 34px); font-weight: 900; line-height: 1.1; margin: 12px 0; text-transform: uppercase; }
+        .rodcast-card-info p { font-size: 13px; line-height: 1.7; color: #bdbdbd; max-width: 450px; margin-bottom: 25px; }
+        .rodcast-action-card:hover .rodcast-card-info p { color: #555555; }
+        .rodcast-card-link { display: inline-flex; align-items: center; gap: 12px; font-size: 12px; font-weight: 800; letter-spacing: 1px; border-bottom: 2px solid var(--accent-color); padding-bottom: 8px; }
+        .rodcast-card-link span { font-size: 18px; color: var(--accent-color); }
+        .rodcast-invitation-footer { display: flex; flex-wrap: wrap; gap: 12px 30px; justify-content: center; margin-top: 45px; padding-top: 25px; border-top: 1px solid rgba(255,255,255,.3); }
+        .rodcast-invitation-footer span { font-size: 11px; font-weight: 800; letter-spacing: 2px; }
+        .rodcast-invitation-content, .rodcast-action-card, .rodcast-invitation-footer { opacity: 0; transform: translateY(25px); transition: opacity .7s ease, transform .7s ease; }
+        .rodcast-invitation.is-visible .rodcast-invitation-content, .rodcast-invitation.is-visible .rodcast-action-card, .rodcast-invitation.is-visible .rodcast-invitation-footer { opacity: 1; transform: translateY(0); }
+        .rodcast-invitation.is-visible .guest-card { transition-delay: .15s; }
+        .rodcast-invitation.is-visible .talk-card { transition-delay: .3s; }
+        .rodcast-invitation.is-visible .rodcast-invitation-footer { transition-delay: .4s; }
+        @media (max-width: 768px) {
+            .rodcast-invitation { padding: 60px 6%; }
+            .rodcast-invitation-actions { grid-template-columns: 1fr; gap: 15px; }
+            .rodcast-action-card { min-height: 260px; padding: 25px; }
+            .rodcast-invitation-content h2 { letter-spacing: -1px; }
+            .rodcast-description { font-size: 14px; }
+            .rodcast-invitation-footer { gap: 12px; }
+        }
+        @media (max-width: 480px) {
+            .rodcast-invitation { padding: 50px 20px; }
+            .rodcast-action-card { padding: 22px; }
+            .rodcast-invitation-content h2 { font-size: 39px; }
+            .rodcast-invitation-content h3 { font-size: 21px; }
+            .rodcast-invitation-footer span { font-size: 9px; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .rodcast-invitation *, .rodcast-invitation *::before, .rodcast-invitation *::after { animation: none !important; transition: none !important; }
+        }
         @media (min-width: 992px) {
             .roadcast-grid-2 { grid-template-columns: 7fr 5fr; }
             .roadcast-episode { flex-direction: row; }
             .roadcast-episode-media { width: 224px; min-width: 224px; }
-            .roadcast-cta { flex-direction: row; justify-content: space-between; align-items: center; padding: 30px 24px; }
         }
     </style>
 </head>
@@ -493,16 +536,59 @@
                 </div>
             </section>
 
-            <section class="roadcast-cta" id="consultation">
-                <div>
-                    <span style="font-size:12px; text-transform:uppercase; letter-spacing:.09em; color:rgba(255,255,255,.82);">HAVE A STORY WORTH TELLING?</span>
-                    <h3>LET'S BRING YOUR NEXT BIG IDEA TO LIFE.</h3>
-                    <p>From podcasts and documentaries to commercial films and creative productions, Aura Space Digital brings the people, equipment, and expertise to make your vision happen.</p>
-                </div>
-                <div>
-                    <a href="./contact.html" class="btn btn-accent-primary">
-                        Free Consultation
-                    </a>
+            <section class="rodcast-invitation" id="rodcast-invitation">
+                <div class="rodcast-invitation-container">
+                    <div class="rodcast-invitation-content">
+                        <span class="rodcast-eyebrow">
+                            <span class="rodcast-dot"></span>
+                            HAVE A STORY TO TELL?
+                        </span>
+                        <h2>
+                            YOUR STORY DESERVES
+                            <span>TO BE HEARD.</span>
+                        </h2>
+                        <h3>LET'S START A CONVERSATION.</h3>
+                        <p class="rodcast-description">
+                            Have an inspiring journey, a unique perspective, or an important story to share? We'd love to hear from you.
+                            Join us as a guest on the Aura Space Rodcast or connect with our team to discuss your ideas.
+                        </p>
+                    </div>
+
+                    <div class="rodcast-invitation-actions">
+                        <a href="https://wa.me/923155821244?text=Hello%20Aura%20Space!%20I%20am%20interested%20in%20becoming%20a%20guest%20on%20your%20Rodcast%20Series.%20I%20would%20love%20to%20share%20my%20story%20and%20experiences."
+                           class="rodcast-action-card guest-card" target="_blank" rel="noopener noreferrer">
+                            <div class="rodcast-card-top">
+                                <span class="rodcast-card-number">01</span>
+                                <span class="rodcast-arrow">↗</span>
+                            </div>
+                            <div class="rodcast-card-info">
+                                <span class="rodcast-card-label">SHARE YOUR STORY</span>
+                                <h4>BECOME A GUEST</h4>
+                                <p>Have a story, experience, or insight worth sharing? Join us on the Rodcast and let your voice reach a wider audience.</p>
+                                <span class="rodcast-card-link">BECOME A GUEST <span>↗</span></span>
+                            </div>
+                        </a>
+
+                        <a href="https://wa.me/923226355078?text=Hello%20Aura%20Space!%20I%20would%20like%20to%20discuss%20a%20Rodcast%20idea,%20topic,%20or%20potential%20collaboration."
+                           class="rodcast-action-card talk-card" target="_blank" rel="noopener noreferrer">
+                            <div class="rodcast-card-top">
+                                <span class="rodcast-card-number">02</span>
+                                <span class="rodcast-arrow">↗</span>
+                            </div>
+                            <div class="rodcast-card-info">
+                                <span class="rodcast-card-label">LET'S CONNECT</span>
+                                <h4>LET'S TALK ON WHATSAPP</h4>
+                                <p>Have a topic, collaboration idea, or question? Let's connect and explore how we can bring your idea to life.</p>
+                                <span class="rodcast-card-link">START A CONVERSATION <span>↗</span></span>
+                            </div>
+                        </a>
+                    </div>
+
+                    <div class="rodcast-invitation-footer">
+                        <span>REAL PEOPLE.</span>
+                        <span>REAL STORIES.</span>
+                        <span>MEANINGFUL CONVERSATIONS.</span>
+                    </div>
                 </div>
             </section>
         </section>
@@ -595,6 +681,23 @@
                     image.removeAttribute("alt");
                 });
                 teamTrack.appendChild(clonedSet);
+            }
+
+            var invitationSection = document.querySelector("#rodcast-invitation");
+            if (invitationSection) {
+                if ("IntersectionObserver" in window) {
+                    var invitationObserver = new IntersectionObserver(function (entries) {
+                        entries.forEach(function (entry) {
+                            if (entry.isIntersecting) {
+                                invitationSection.classList.add("is-visible");
+                                invitationObserver.unobserve(invitationSection);
+                            }
+                        });
+                    }, { threshold: 0.15 });
+                    invitationObserver.observe(invitationSection);
+                } else {
+                    invitationSection.classList.add("is-visible");
+                }
             }
 
             var playButtons = document.querySelectorAll(".js-play-btn");
