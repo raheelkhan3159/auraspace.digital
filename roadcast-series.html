@@ -81,18 +81,28 @@
         .roadcast-episode { display: flex; flex-direction: column; gap: 14px; padding: 20px; border: 1px solid var(--accent-color-3); background: var(--accent-color-5); border-radius: 0; }
         .roadcast-episode-media { position: relative; width: 100%; aspect-ratio: 16/9; border-radius: 6px; overflow: hidden; }
         .roadcast-episode-media img { width: 100%; height: 100%; object-fit: cover; }
+        .roadcast-episode-media iframe { width: 100%; height: 100%; display: block; border: 0; }
         .roadcast-episode-content h4 { margin: 8px 0; color: var(--primary); text-transform: uppercase; font-size: 22px; line-height: 1.2; }
         .roadcast-episode-content p { margin: 0; color: var(--text-color); font-size: 16px; line-height: 1.5; }
         .roadcast-row { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 14px; text-transform: uppercase; color: var(--text-color); }
         .roadcast-row .highlight { color: var(--accent-color); font-weight: 700; }
         .roadcast-submeta { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--accent-color-3); font-size: 14px; color: var(--text-color); display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
-        .roadcast-team { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px; }
-        .roadcast-member { padding: 10px; background: var(--accent-color-5); border: 1px solid var(--accent-color-3); border-radius: 0; }
+        .roadcast-team-slider { width: 100%; overflow: hidden; }
+        .roadcast-team-track { display: flex; width: max-content; animation: roadcast-team-scroll 36s linear infinite; will-change: transform; }
+        .roadcast-team-set { display: flex; flex: 0 0 auto; gap: 12px; }
+        .roadcast-member { flex: 0 0 clamp(180px, 19vw, 260px); width: clamp(180px, 19vw, 260px); padding: 10px; background: var(--accent-color-5); border: 1px solid var(--accent-color-3); border-radius: 0; }
         .roadcast-member figure { margin: 0 0 8px; aspect-ratio: 4/5; border-radius: 6px; overflow: hidden; }
         .roadcast-member figure img { width: 100%; height: 100%; object-fit: cover; }
         .roadcast-member small { color: var(--accent-color); text-transform: uppercase; font-size: 11px; font-weight: 700; }
         .roadcast-member h5 { color: var(--primary); margin: 6px 0 4px; font-size: 21px; line-height: 1.2; text-transform: uppercase; }
         .roadcast-member p { color: var(--text-color); margin: 0; font-size: 14px; line-height: 1.5; }
+        @keyframes roadcast-team-scroll {
+            from { transform: translate3d(-50%, 0, 0); }
+            to { transform: translate3d(0, 0, 0); }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .roadcast-team-track { animation-duration: 80s; }
+        }
         .roadcast-cta { margin-top: 80px; background: var(--accent-color); border-radius: 0; padding: 30px 20px; color: var(--primary); position: relative; overflow: hidden; display: flex; flex-direction: column; gap: 16px; }
         .roadcast-cta::after { content: "AURA"; position: absolute; right: -12px; bottom: -30px; font-size: 120px; line-height: 1; opacity: .1; font-family: var(--font-family-1); }
         .roadcast-cta h3 { margin: 0; font-family: var(--font-family-1); letter-spacing: .04em; text-transform: uppercase; font-size: clamp(38px, 8vw, 64px); line-height: .9; }
@@ -101,7 +111,6 @@
             .roadcast-grid-2 { grid-template-columns: 7fr 5fr; }
             .roadcast-episode { flex-direction: row; }
             .roadcast-episode-media { width: 224px; min-width: 224px; }
-            .roadcast-team { grid-template-columns: repeat(4, minmax(0,1fr)); }
             .roadcast-cta { flex-direction: row; justify-content: space-between; align-items: center; padding: 30px 24px; }
         }
     </style>
@@ -347,45 +356,68 @@
                 </div>
 
                 <div class="roadcast-grid">
-                    <article class="roadcast-episode" data-category="all season-1">
+                    <article class="roadcast-episode" data-category="all season-1 politics" data-video-id="lLElt5CQ2pY">
                         <div class="roadcast-episode-media">
-                            <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuBwKtOLm9xfmotgtZzTmtehVxNOVPbGVovksnyj3PiLJgfIRsPUacE0c-xortd5SwGNQiY_6iBS7QsdKahRbbhGB3p0Z2tJxNlXk1GnNJwxYttaL_26DR7D1xv-L7zCMxx3MF-kAKUNjm7FEcswnQIo-2AYPWqtr-hahoJ3UUjFlPHhgnzlmH4438v5sXQrFhivNjwK1KReYUopWJKWVRBTUj4V9Vh8fhQpvsvbWTk" alt="High-speed camera car tracking a red modified rally vehicle through dusty mountain switchbacks.">
-                            <button class="roadcast-play js-play-btn" type="button" aria-label="Play episode"><i class="fa-solid fa-play"></i></button>
-                            <span class="roadcast-time">41:15</span>
+                            <img src="https://i.ytimg.com/vi/lLElt5CQ2pY/hqdefault.jpg" alt="The Truth Behind Governor Raj in KPK">
+                            <button class="roadcast-play js-play-btn" type="button" aria-label="Play The Truth Behind Governor Raj in KPK"><i class="fa-solid fa-play"></i></button>
                         </div>
                         <div class="roadcast-episode-content">
-                            <div class="roadcast-row"><span class="highlight">EP 04 • Highland Trail</span><span>October 2024</span></div>
-                            <h4>The Desert Chase: Rigging High Speed Pursuit Cameras</h4>
-                            <p>Alex and the gimbal technicians push hydraulic arm stabilization to its breaking point while tracking supercars on unpaved canyon roads in 105°F heat.</p>
-                            <div class="roadcast-submeta"><span><i class="fa-regular fa-user"></i> Guest: Liam Vance (Stunt D.O.P.)</span><span>•</span><span><i class="fa-solid fa-tv"></i> 4K DCI</span></div>
+                            <div class="roadcast-row"><span class="highlight">EP 06 • Politics</span><span>Nov 4, 2026</span></div>
+                            <h4>The Truth Behind Governor Raj in KPK: Roadcast With JUI F Senator Hafiz Hamdullah Jan | Podcast Urdu</h4>
+                            <p>In this exclusive Roadcast by Aura Space, we sit down with JUI Senator Hafiz Hamdullah Jan to decode the escalating political crisis in Khyber Pakhtunkhwa. We dive deep into the rumors of Governor Raj being imposed in KPK, the friction between the provincial and federal governments, and what this means for the future of Pakistani politics.</p>
+                            <div class="roadcast-submeta"><span><i class="fa-regular fa-user"></i> Guest: Hafiz Hamdullah Jan (JUI Senator)</span></div>
                         </div>
                     </article>
 
-                    <article class="roadcast-episode" data-category="all season-1 behind-the-lens">
+                    <article class="roadcast-episode" data-category="all season-1 politics" data-video-id="dJdYQec45RI">
                         <div class="roadcast-episode-media">
-                            <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuB6eXktblKgM2Jh8eQWvHdNwv6AFmZAFrUSfdIWzPsKDTQ386fGFPyFOTS59ZlF-7XGW7_bFmtWkcEDhBXV3dYbSnITXhg9D2mOba3KZ7wpQt6XetkbxLBxPvbl6lDUbwQV1WCAcumLXBJenWZQifVa9IWcPNTusEXiY0qVRRCTTxz-s1QDGsfpQpReRM6E-VgyB37wQGUtAFM8eW2dx3oh9tDkRYrxGxPVZ818rIc" alt="Sound recordist standing in an open misty valley wearing headphones and holding a boom pole.">
-                            <button class="roadcast-play js-play-btn" type="button" aria-label="Play episode"><i class="fa-solid fa-play"></i></button>
-                            <span class="roadcast-time">52:04</span>
+                            <img src="https://i.ytimg.com/vi/dJdYQec45RI/hqdefault.jpg" alt="Who Gave PTI Extraordinary Support">
+                            <button class="roadcast-play js-play-btn" type="button" aria-label="Play Who Gave PTI Extraordinary Support"><i class="fa-solid fa-play"></i></button>
                         </div>
                         <div class="roadcast-episode-content">
-                            <div class="roadcast-row"><span class="highlight">EP 03 • Alpine Expedition</span><span>September 2024</span></div>
-                            <h4>Sound Design in the Wild: Capturing Sub-Bass at 9,000 Feet</h4>
-                            <p>Field recording masterclass with Marcus Chen navigating gale-force winds, thermal camera drift, and the acoustic physics of deep granite mountain ravines.</p>
-                            <div class="roadcast-submeta"><span><i class="fa-regular fa-user"></i> Guest: Kai Lindgren</span><span>•</span><span><i class="fa-solid fa-volume-high"></i> Dolby Atmos</span></div>
+                            <div class="roadcast-row"><span class="highlight">EP 05 • Politics</span><span>Sep 11, 2026</span></div>
+                            <h4>Who Gave PTI "Extraordinary Support"? | Sardar Hussain Babak Exposes KP Reality | Roadcast Ep 05</h4>
+                            <p>Former KP MPA and senior ANP leader Sardar Hussain Babak exposes the hidden political reality of Khyber Pakhtunkhwa, sharing revealing insights, untold stories from the provincial assembly, and claims about the region's security landscape.</p>
+                            <div class="roadcast-submeta"><span><i class="fa-regular fa-user"></i> Guest: Sardar Hussain Babak (Senior ANP Leader)</span></div>
                         </div>
                     </article>
 
-                    <article class="roadcast-episode" data-category="all behind-the-lens">
+                    <article class="roadcast-episode" data-category="all season-1 sports" data-video-id="IDOuZdbCmls">
                         <div class="roadcast-episode-media">
-                            <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuDwnREwdl4q9imkSOde-PopHl2i4S47Vp-BSclQuq65vW3F1KO2b_ahFY4jAz6Pzo9cLcgkbf-uWl-0l8vkWJ3i2qgzvOwkAzODY710a3RXusMgIiydM951uXYGZbbfgF_fKLIPMn-tROvrK0Gf6I3ZmcOv90OavNuPSbGTCb_o4PaPoIpT3XV5CD1msZHbbYBqTgFlzO_87IMEzRMEUzTf0ptOHRFjS1xT1p_upFE" alt="Professional video colorist working at night inside a mobile production trailer.">
-                            <button class="roadcast-play js-play-btn" type="button" aria-label="Play episode"><i class="fa-solid fa-play"></i></button>
-                            <span class="roadcast-time">37:40</span>
+                            <img src="https://i.ytimg.com/vi/IDOuZdbCmls/hqdefault.jpg" alt="Ribka Maqsood's Journey to International Teqball">
+                            <button class="roadcast-play js-play-btn" type="button" aria-label="Play Ribka Maqsood episode"><i class="fa-solid fa-play"></i></button>
                         </div>
                         <div class="roadcast-episode-content">
-                            <div class="roadcast-row"><span class="highlight">EP 02 • Urban Nightline</span><span>August 2024</span></div>
-                            <h4>Midnight Grading: Matching Multi-Cam RAW in 6 Hours</h4>
-                            <p>Dissecting our high-pressure post-production sprint after shooting an all-night neon drag tournament. How LUT emulation and ACES preserve real dynamic shadow range.</p>
-                            <div class="roadcast-submeta"><span><i class="fa-regular fa-user"></i> Guest: Sofia Morales</span><span>•</span><span><i class="fa-solid fa-palette"></i> ACES Color</span></div>
+                            <div class="roadcast-row"><span class="highlight">EP 03 • Sports</span><span>Aug 11, 2026</span></div>
+                            <h4>From Peshawar to the World Stage: Ribka Maqsood's Journey to International Teqball | Roadcast EP03</h4>
+                            <p>Pakistan's first Christian Teqball gold medalist and national champion shares her journey from Peshawar to the national podium, discussing the societal and financial barriers she overcame and her determination to represent Pakistan internationally.</p>
+                            <div class="roadcast-submeta"><span><i class="fa-regular fa-user"></i> Guest: Ribka Maqsood (Pakistan's First Christian Teqball Gold Medalist and National Champion)</span></div>
+                        </div>
+                    </article>
+
+                    <article class="roadcast-episode" data-category="all season-1 business" data-video-id="twwsTtWmgYQ">
+                        <div class="roadcast-episode-media">
+                            <img src="https://i.ytimg.com/vi/twwsTtWmgYQ/hqdefault.jpg" alt="Nabil Afridi on Life, Milestones and Legacy">
+                            <button class="roadcast-play js-play-btn" type="button" aria-label="Play Nabil Afridi episode"><i class="fa-solid fa-play"></i></button>
+                        </div>
+                        <div class="roadcast-episode-content">
+                            <div class="roadcast-row"><span class="highlight">EP 04 • Business</span><span>Aug 22, 2026</span></div>
+                            <h4>From Passion to Success: Nabil Afridi on Life, Milestones & Legacy | Roadcast Podcast</h4>
+                            <p>Episode 4 explores Nabil Afridi's life journey, personal hurdles, pivotal turning points, and achievements. The conversation covers resilience, ambition, and the mindset required to turn a vision into reality.</p>
+                            <div class="roadcast-submeta"><span><i class="fa-regular fa-user"></i> Guest: Nabil Afridi (Founder & CEO, Markhor Group of Companies)</span></div>
+                        </div>
+                    </article>
+
+                    <article class="roadcast-episode" data-category="all season-1 business" data-video-id="blVAvN-33Yw">
+                        <div class="roadcast-episode-media">
+                            <img src="https://i.ytimg.com/vi/blVAvN-33Yw/hqdefault.jpg" alt="Corporate Leadership and Real Estate with Kaleem Ullah">
+                            <button class="roadcast-play js-play-btn" type="button" aria-label="Play Kaleem Ullah episode"><i class="fa-solid fa-play"></i></button>
+                        </div>
+                        <div class="roadcast-episode-content">
+                            <div class="roadcast-row"><span class="highlight">EP 07 • Business</span><span>Oct 7, 2026</span></div>
+                            <h4>Building a Million-Dollar Legacy: Corporate Leadership & Real Estate | Kaleem Ullah | Roadcast EP 07</h4>
+                            <p>Kaleem Ullah, CEO of Saif Group, discusses building a million-dollar legacy, corporate leadership, and large-scale real estate development in Pakistan, including enduring business value and strategies for navigating dynamic market conditions.</p>
+                            <div class="roadcast-submeta"><span><i class="fa-regular fa-user"></i> Guest: Kaleem Ullah (CEO of Saif Group)</span></div>
                         </div>
                     </article>
                 </div>
@@ -399,61 +431,65 @@
                 <h2 class="roadcast-title" style="font-size: clamp(38px, 6vw, 54px);">THE PEOPLE BEHIND EVERY CONVERSATION.</h2>
                 <p class="roadcast-intro roadcast-team-intro" style="text-transform:none; max-width:none;">From the first question to the final edit, our team works together to bring every Rodcast episode to life. Meet the people behind the cameras, sound, production, and conversations.</p>
 
-                <div class="roadcast-team">
+                <div class="roadcast-team-slider">
+                    <div class="roadcast-team-track">
+                    <div class="roadcast-team-set">
                     <article class="roadcast-member">
-                        <figure><img src="https://images.openai.com/static-rsc-4/Uqwtz7ZASwUiN9LLb8GON6CAwrwUxEhh4BGZYqplZcK4pCMQfPehL6aOIMghyGNKeMf3wU4xO_d8ehmOZ1vVh3mcj-k7JDe7ETb4gQ9qWMsjXeAhZx-NS7Bd6smvcH2G79GIt0Ga1pkDYfF220FUvI8DFTxYQwf95HLTT_uBv3c?purpose=inline" alt="Host and interviewer recording an interview"></figure>
+                        <figure><img src="./assets/images/team-images/maroof.jpg" alt="Host and interviewer recording an interview"></figure>
                         <small>Host & Interviewer</small>
                         <h5>Maroof Mahmood</h5>
                         <p>Leads conversations, asks meaningful questions, engages guests, and makes every episode interesting for the audience.</p>
                     </article>
                     <article class="roadcast-member">
-                        <figure><img src="https://images.openai.com/static-rsc-4/akMyFjVHk7tyB4riw--SgJAogyEXU9CidH_iwGyfASaeBZaQTflp-6c78b2HZAHXuIFsasz4WjyOniAm__B70Pn3BnvFxji8kaQK9s5cEB1DWMKW6DfffPR2opjN2lZ8rzbNyVTYIikzubnrWdmDOq62YadDEBOcRz7-SkKsVo4?purpose=inline" alt="Production manager coordinating a video shoot"></figure>
+                        <figure><img src="./assets/images/team-images/qamar.jpg.jpeg" alt="Production manager coordinating a video shoot"></figure>
                         <small>Production Manager</small>
                         <h5>Qamar Hayat</h5>
                         <p>Coordinates recording schedules, manages the production team, organizes equipment, and ensures smooth on-location shoots.</p>
                     </article>
                     <article class="roadcast-member">
-                        <figure><img src="https://images.openai.com/static-rsc-4/r1YVrDbMZ54oeWXl_bemEBPrmdpMD5XV0vRMes74fmgkpKXI9gHlQ24x_c4UXMJ4IQLVV_g7fD8iEgrZScN02t9vYVivoDFHlZ3qIazXtnBHNoHVWm4jXTGg-OXSa5Ls4-3B4j_bqjF-ml4mlxffryHws7v_62xlE9-CTExUHlE?purpose=inline" alt="Lead videographer filming a scene"></figure>
+                        <figure><img src="./assets/images/team-images/Razzaq masih.jpeg" alt="Lead videographer filming a scene"></figure>
                         <small>Lead Videographer</small>
                         <h5>Razzaq Masih</h5>
                         <p>Oversees camera work, framing, and visual storytelling while maintaining the overall visual quality of each episode.</p>
                     </article>
                     <article class="roadcast-member">
-                        <figure><img src="https://images.openai.com/static-rsc-4/r1YVrDbMZ54oeWXl_bemEBPrmdpMD5XV0vRMes74fmgkpKXI9gHlQ24x_c4UXMJ4IQLVV_g7fD8iEgrZScN02t9vYVivoDFHlZ3qIazXtnBHNoHVWm4jXTGg-OXSa5Ls4-3B4j_bqjF-ml4mlxffryHws7v_62xlE9-CTExUHlE?purpose=inline" alt="Videographer operating a camera"></figure>
-                        <small>Videographer – Camera Operator</small>
+                        <figure><img src="./assets/images/team-images/jalal Amin.jpeg" alt="Videographer operating a camera"></figure>
+                        <small>Director Management</small>
                         <h5>Jalal Amin</h5>
                         <p>Captures the main interview footage, ensuring clear shots, proper framing, and consistent camera movement.</p>
                     </article>
                     <article class="roadcast-member">
-                        <figure><img src="https://images.openai.com/static-rsc-4/x9b926jzFlESwcijOPpc0sWK58s-k7M2PHOBz_QKjxwEHZGbUmmfAnfD7BUE2TpaqXpxb6vHA8FNPl1CrUIvA5Ip_U-z-iDnDo92eAPzGJlegJmAsXWrPMcBIvbpESyX7Pu-TEY4hz4pNmHcjOYmPKydsagDPIWKPGQS9DBC4EA?purpose=inline" alt="Videographer capturing a secondary camera angle"></figure>
-                        <small>Videographer – Secondary Camera</small>
+                        <figure><img src="./assets/images/team-images/Muhammad Mustafa.jpeg" alt="Videographer capturing a secondary camera angle"></figure>
+                        <small>Videographer</small>
                         <h5>Muhammad Mustafa</h5>
                         <p>Captures alternative angles, guest reactions, close-ups, and behind-the-scenes footage to add depth to each episode.</p>
                     </article>
                     <article class="roadcast-member">
-                        <figure><img src="https://images.openai.com/static-rsc-4/pN--djXTy7ghBp27hj-b1lCI3PfQ4HC27PEMyW7oWtKqhc0FEBI9sOyQExZo_kK3S8cyfwx4CkiMh-vCZsQ2gBMXYYwPOd6dsOr-Btb2F8mIA8QAsDVLg33aWXmMWmiPTLHwFF0Wdqob8Vhuy70Qv2PbNTO8Fayo-H5SnA1TL48?purpose=inline" alt="Audio engineer recording a podcast"></figure>
+                        <figure><img src="./assets/images/team-images/Sadaqat Mehmood.jpeg" alt="Audio engineer recording a podcast"></figure>
                         <small>Audio Engineer</small>
                         <h5>Sadaqat Mehmood</h5>
                         <p>Manages microphones, audio recording, and sound quality to ensure every question and answer is captured clearly.</p>
                     </article>
                     <article class="roadcast-member">
-                        <figure><img src="https://images.openai.com/static-rsc-4/8xJRk5Yz4A_L0Y2ouecaWSBfczjyyAprs3BQAHMTa089MgeZfOIwrwVXRjOnrbrxm7Iz5nNCoU4yIDcRNeXTo_Eir2bbHJf3HlBCeXgDpe8RBImxTJBI-uzD48SBy2hW5KprERKdBaDip9V6KFajUBPcG58RlrrcJNaGBR-997g?purpose=inline" alt="Lighting technician adjusting a studio light"></figure>
-                        <small>Lighting Technician</small>
+                        <figure><img src="./assets/images/team-images/Asad Ullah Durrani.jpeg" alt="Lighting technician adjusting a studio light"></figure>
+                        <small>Producer</small>
                         <h5>Asad Ullah Durrani</h5>
                         <p>Sets up and adjusts lighting to create a balanced, professional look across different recording environments.</p>
                     </article>
                     <article class="roadcast-member">
-                        <figure><img src="https://images.openai.com/static-rsc-4/x9b926jzFlESwcijOPpc0sWK58s-k7M2PHOBz_QKjxwEHZGbUmmfAnfD7BUE2TpaqXpxb6vHA8FNPl1CrUIvA5Ip_U-z-iDnDo92eAPzGJlegJmAsXWrPMcBIvbpESyX7Pu-TEY4hz4pNmHcjOYmPKydsagDPIWKPGQS9DBC4EA?purpose=inline" alt="Video editor working on an episode"></figure>
+                        <figure><img src="./assets/images/team-images/Maaz Ullah Anwar.jpeg" alt="Video editor working on an episode"></figure>
                         <small>Video Editor</small>
                         <h5>Maaz Ullah Anwar</h5>
                         <p>Edits recorded footage, synchronizes audio, selects the best moments, and creates the final episode.</p>
                     </article>
                     <article class="roadcast-member">
-                        <figure><img src="https://images.openai.com/static-rsc-4/_6L5fW1lsJXOt5j5UXCBFDHmCwkKOT195u6nS6pVJFeQ8R4N9tWl2c4lE7Dns4PZ6qHG8y2GV-DWl_r-XU2tGqudhj5epR7eOtKXS8FDa8Y5KTeND0BOzUbif-ubdbBiH0R5seEUJxi_xPGxx39i6VHFJfSrvMdp0O45ZvwJX7w?purpose=inline" alt="Content researcher developing episode ideas"></figure>
+                        <figure><img src="./assets/images/team-images/Ahmad Abdullah.jpeg" alt="Content researcher developing episode ideas"></figure>
                         <small>Content Researcher</small>
                         <h5>Ahmad Abdullah</h5>
                         <p>Researches guests, prepares interview questions, identifies interesting discussion topics, and helps develop episode concepts.</p>
                     </article>
+                    </div>
+                    </div>
                 </div>
             </section>
 
@@ -550,13 +586,34 @@
     <script defer src="./assets/js/video_embedded.js"></script>
     <script>
         document.addEventListener("DOMContentLoaded", function () {
+            var teamTrack = document.querySelector(".roadcast-team-track");
+            var teamSet = teamTrack ? teamTrack.querySelector(".roadcast-team-set") : null;
+            if (teamTrack && teamSet) {
+                var clonedSet = teamSet.cloneNode(true);
+                clonedSet.setAttribute("aria-hidden", "true");
+                clonedSet.querySelectorAll("img").forEach(function (image) {
+                    image.removeAttribute("alt");
+                });
+                teamTrack.appendChild(clonedSet);
+            }
+
             var playButtons = document.querySelectorAll(".js-play-btn");
             playButtons.forEach(function (button) {
                 button.addEventListener("click", function () {
-                    button.style.transform = "scale(0.92)";
-                    window.setTimeout(function () {
-                        button.style.transform = "";
-                    }, 120);
+                    var episode = button.closest(".roadcast-episode");
+                    var media = button.closest(".roadcast-episode-media");
+                    var videoId = episode && episode.getAttribute("data-video-id");
+                    var title = button.getAttribute("aria-label") || "Roadcast episode";
+
+                    if (!videoId || !media) return;
+
+                    var iframe = document.createElement("iframe");
+                    iframe.src = "https://www.youtube.com/embed/" + videoId + "?autoplay=1";
+                    iframe.title = title;
+                    iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+                    iframe.referrerPolicy = "strict-origin-when-cross-origin";
+                    iframe.allowFullscreen = true;
+                    media.replaceChildren(iframe);
                 });
             });
 
