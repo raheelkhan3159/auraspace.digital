@@ -1733,6 +1733,13 @@ ul{
     margin-bottom: 40px;
 }
 
+.project-detail-video-container iframe.project-drive-video{
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    margin-bottom: 0;
+}
+
 .project-detail-video-spacer{
     height: 0;
     display: none;
